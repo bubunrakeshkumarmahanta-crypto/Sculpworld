@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about the user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Sculpture": {
+      "title": "Sculpture Design",
+      "description": "A 3D sculpture created by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "data": { "type": "string", "description": "JSON stringified 3D model data" },
+        "thumbnail": { "type": "string", "description": "Base64 thumbnail" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "data"]
+    },
+    "Asset": {
+      "title": "User Asset",
+      "description": "A texture or model uploaded by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["texture", "model"] },
+        "data": { "type": "string", "description": "Base64 or URL data" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "type", "data"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/sculptures/{sculptureId}": {
+      "schema": "Sculpture",
+      "description": "Sculpture design documents"
+    },
+    "/assets/{assetId}": {
+      "schema": "Asset",
+      "description": "User uploaded assets"
+    }
+  }
+}
